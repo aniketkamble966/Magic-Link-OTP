@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "Auth Challenge API",
+    "_postman_id": "e5b6c8b4-4f1e-4c3f-b4d7-15e6d380b50f",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Invite",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invite",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invite"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"dev@example.com\", \"first_name\": \"Dev\", \"last_name\": \"User\"}"
+        }
+      }
+    },
+    {
+      "name": "Magic Link \u2013 Get User",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/magic-link/user?token={{token}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "magic-link",
+            "user"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Verify Email",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/verify-email?email={{email}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify-email"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{email}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Send OTP",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/send-otp?email={{email}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "send-otp"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{email}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Verify OTP",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/verify-otp?email={{email}}&code={{code}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify-otp"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{email}}"
+            },
+            {
+              "key": "code",
+              "value": "{{code}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/user/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "profile"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"password\": \"DemoPass123\", \"dob\": \"1995-06-15\", \"contact_number\": \"+911234567890\", \"confirmation_flag\": true}"
+        }
+      }
+    },
+    {
+      "name": "Get Interests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wellness-interests",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "wellness-interests"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save Interests",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wellness-interests",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "wellness-interests"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"interest_ids\": [1, 2]}"
+        }
+      }
+    },
+    {
+      "name": "Get Pillars",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wellbeing-pillars",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "wellbeing-pillars"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save Pillars (3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wellbeing-pillars",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "wellbeing-pillars"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pillar_ids\": [1, 2, 3]}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "email",
+      "value": "dev@example.com"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "code",
+      "value": ""
+    },
+    {
+      "key": "auth_token",
+      "value": ""
+    }
+  ]
+}
